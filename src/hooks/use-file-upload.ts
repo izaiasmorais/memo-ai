@@ -1,13 +1,12 @@
 "use client";
-
 import type React from "react";
 import {
-	useCallback,
-	useRef,
-	useState,
 	type ChangeEvent,
 	type DragEvent,
 	type InputHTMLAttributes,
+	useCallback,
+	useRef,
+	useState,
 } from "react";
 
 export type FileMetadata = {
@@ -25,13 +24,13 @@ export type FileWithPreview = {
 };
 
 export type FileUploadOptions = {
-	maxFiles?: number; // Only used when multiple is true, defaults to Infinity
-	maxSize?: number; // in bytes
+	maxFiles?: number;
+	maxSize?: number;
 	accept?: string;
-	multiple?: boolean; // Defaults to false
+	multiple?: boolean;
 	initialFiles?: FileMetadata[];
-	onFilesChange?: (files: FileWithPreview[]) => void; // Callback when files change
-	onFilesAdded?: (addedFiles: FileWithPreview[]) => void; // Callback when new files are added
+	onFilesChange?: (files: FileWithPreview[]) => void;
+	onFilesAdded?: (addedFiles: FileWithPreview[]) => void;
 };
 
 export type FileUploadState = {
@@ -411,7 +410,6 @@ export const useFileUpload = (
 	];
 };
 
-// Helper function to format bytes to human-readable format
 export const formatBytes = (bytes: number, decimals = 2): string => {
 	if (bytes === 0) return "0 Bytes";
 
@@ -421,5 +419,5 @@ export const formatBytes = (bytes: number, decimals = 2): string => {
 
 	const i = Math.floor(Math.log(bytes) / Math.log(k));
 
-	return Number.parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + sizes[i];
+	return Number.parseFloat((bytes / k ** i).toFixed(dm)) + sizes[i];
 };

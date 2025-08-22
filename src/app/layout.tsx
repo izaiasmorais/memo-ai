@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
+import type { Metadata } from "next";
 import Providers from "./providers";
 
 import "./globals.css";

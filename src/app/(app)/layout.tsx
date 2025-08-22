@@ -1,3 +1,4 @@
+import { Header } from "@/components/layout/header";
 import { Sidebar } from "@/components/sidebar/sidebar";
 
 export default function AppLayout({
@@ -6,10 +7,16 @@ export default function AppLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<div className="w-full grid grid-cols-[272px_1fr] h-screen">
-			<Sidebar />
+		<div className="h-screen overflow-hidden">
+			<div className="fixed left-0 top-0 h-full w-[272px] z-40">
+				<Sidebar />
+			</div>
 
-			<main className="w-full h-full flex flex-col">{children}</main>
+			<Header />
+
+			<main className="ml-[272px] mt-16 h-[calc(100vh-4rem)] overflow-auto">
+				{children}
+			</main>
 		</div>
 	);
 }

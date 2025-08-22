@@ -1,12 +1,12 @@
 "use client";
+import { useChat } from "@ai-sdk/react";
+import { ArrowUp } from "lucide-react";
+import Prism from "prismjs";
+import { type KeyboardEvent, useEffect } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { useChat } from "@ai-sdk/react";
-import { ArrowUp } from "lucide-react";
 import { ScrollArea } from "../ui/scroll-area";
-import { type KeyboardEvent, useEffect } from "react";
-import Prism from "prismjs";
 import "prismjs/themes/prism-tomorrow.css";
 import "prismjs/components/prism-typescript";
 import "prismjs/components/prism-javascript";
@@ -17,32 +17,107 @@ export function AiChat() {
 	const { messages, input, handleInputChange, handleSubmit } = useChat({});
 
 	const formatContent = (content: string) => {
-		content = content.replace(/```(\w+)?\n([\s\S]*?)```/g, (_, lang, code) => {
-			const language = lang || "javascript";
+		const parts: React.ReactNode[] = [];
+		let lastIndex = 0;
 
+		// Handle code blocks
+		content.replace(/```(\w+)?\n([\s\S]*?)```/g, (match, lang, code, index) => {
+			if (index > lastIndex) {
+				parts.push(
+					formatInlineContent(content.slice(lastIndex, index), `text-${index}`)
+				);
+			}
+
+			const language = lang || "javascript";
 			const highlightedCode = Prism.highlight(
 				code.trim(),
 				Prism.languages[language] || Prism.languages.javascript,
 				language
 			);
-			return `<pre class="language-${language}"><code class="language-${language}">${highlightedCode}</code></pre>`;
+
+			parts.push(
+				<pre key={`code-${index}`} className={`language-${language}`}>
+					<code
+						className={`language-${language}`}
+						dangerouslySetInnerHTML={{ __html: highlightedCode }}
+					/>
+				</pre>
+			);
+
+			lastIndex = index + match.length;
+			return match;
 		});
 
-		content = content.replace(
-			/`([^`]+)`/g,
-			'<code class="inline-code">$1</code>'
-		);
+		if (lastIndex < content.length) {
+			parts.push(formatInlineContent(content.slice(lastIndex), `text-final`));
+		}
 
-		return content
-			.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-			.replace(/\*(.*?)\*/g, "<em>$1</em>")
-			.replace(/\n\n/g, "<br><br>")
-			.replace(/\n/g, "<br>");
+		return parts;
+	};
+
+	const formatInlineContent = (content: string, keyPrefix: string) => {
+		const lines = content.split("\n");
+
+		return lines.map((line) => {
+			const lineId = `${keyPrefix}-${Math.random().toString(36).substr(2, 9)}`;
+			const lineParts: React.ReactNode[] = [];
+			let text = line;
+
+			// Handle inline code
+			text = text.replace(/`([^`]+)`/g, (_, code) => {
+				lineParts.push(
+					<code
+						key={`${lineId}-inline-${lineParts.length}`}
+						className="inline-code"
+					>
+						{code}
+					</code>
+				);
+				return `__INLINE_CODE_${lineParts.length - 1}__`;
+			});
+
+			// Handle bold text
+			text = text.replace(/\*\*(.*?)\*\*/g, (_, boldContent) => {
+				lineParts.push(
+					<strong key={`${lineId}-bold-${lineParts.length}`}>
+						{boldContent}
+					</strong>
+				);
+				return `__BOLD_${lineParts.length - 1}__`;
+			});
+
+			// Handle italic text
+			text = text.replace(/\*(.*?)\*/g, (_, italicContent) => {
+				lineParts.push(
+					<em key={`${lineId}-italic-${lineParts.length}`}>{italicContent}</em>
+				);
+				return `__ITALIC_${lineParts.length - 1}__`;
+			});
+
+			// Replace placeholders with components
+			const textParts = text.split(/(__(?:INLINE_CODE|BOLD|ITALIC)_\d+__)/);
+			const result = textParts.map((part) => {
+				const match = part.match(/__(\w+)_(\d+)__/);
+				if (match) {
+					const componentIndex = parseInt(match[2]);
+					return lineParts[componentIndex];
+				}
+				return part || null;
+			});
+
+			const lineIndex = lines.indexOf(line);
+			return (
+				<div key={lineId}>
+					{result}
+					{lineIndex < lines.length - 1 && <br />}
+				</div>
+			);
+		});
 	};
 
 	useEffect(() => {
 		Prism.highlightAll();
-	}, [messages]);
+	});
 
 	return (
 		<div className="w-full max-w-[800px] flex flex-col h-full min-h-0 py-6">
@@ -78,13 +153,9 @@ export function AiChat() {
 									{message.content}
 								</p>
 							) : (
-								<div
-									className="py-2 leading-tighter w-full overflow-x-auto prose prose-sm
-									max-w-none"
-									dangerouslySetInnerHTML={{
-										__html: formatContent(message.content),
-									}}
-								/>
+								<div className="py-2 leading-tighter w-full overflow-x-auto prose prose-sm max-w-none">
+									{formatContent(message.content)}
+								</div>
 							)}
 						</div>
 					</div>

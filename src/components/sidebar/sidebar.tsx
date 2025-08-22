@@ -1,8 +1,8 @@
-import Image from "next/image";
-import { Navbar } from "./navbar";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
-import { ThemeSwitcher } from "./theme-swticher";
 import { GeistMono } from "geist/font/mono";
+import Image from "next/image";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { Navbar } from "./navbar";
+import { ThemeSwitcher } from "./theme-swticher";
 
 export function Sidebar() {
 	return (

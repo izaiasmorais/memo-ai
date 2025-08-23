@@ -1,5 +1,5 @@
 import { TranscriptionTabs } from "@/components/transcription/tabs";
-import { MeetingDetails } from "@/components/transcription/transcription-tab/meeting-details";
+import { MeetingDetails } from "@/components/transcription/meeting-details";
 
 export default function Page() {
 	return (

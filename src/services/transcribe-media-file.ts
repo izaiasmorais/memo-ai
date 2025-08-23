@@ -4,6 +4,7 @@ import path from "path";
 import { v4 as uuidv4 } from "uuid";
 import { getMimeType } from "@/utils/file";
 import { extractAudioFromVideo } from "@/utils/media";
+import { env } from "@/env";
 
 interface Speech {
 	id: string;
@@ -54,10 +55,11 @@ export async function transcribeMediaFile(filePath: string): Promise<Speech[]> {
 		const mimeType = getMimeType(audioFilePath);
 
 		const ai = new GoogleGenAI({
-			apiKey: process.env.GEMINI_API_KEY,
+			apiKey: env.GEMINI_API_KEY,
 		});
 
 		const model = "gemini-2.0-flash-exp";
+
 		const contents = [
 			{
 				role: "user",
@@ -69,11 +71,18 @@ export async function transcribeMediaFile(filePath: string): Promise<Speech[]> {
 						},
 					},
 					{
-						text: `Transcreva este áudio identificando os diferentes falantes. Para cada segmento de fala, retorne no formato JSON:
+						text: `Transcreva este áudio identificando os diferentes falantes. Preste atenção especial às apresentações e identificações dos falantes durante a conversa.
+
+INSTRUÇÕES PARA IDENTIFICAÇÃO DOS FALANTES:
+- Se os falantes se apresentarem com seus nomes próprios durante a conversa (ex: "Meu nome é João", "Eu sou Maria"), use esses nomes reais ao invés de "Falante 1", "Falante 2"
+- Se não for possível identificar os nomes dos falantes, use "Falante 1", "Falante 2", etc.
+- Mantenha consistência: se identificar um nome, use-o em toda a transcrição
+
+Para cada segmento de fala, retorne no formato JSON:
 {
   "speeches": [
     {
-      "speaker": "Falante 1",
+      "speaker": "Nome do Falante" ou "Falante 1",
       "speech": "texto falado",
       "timestamp": "HH:MM - HH:MM"
     }

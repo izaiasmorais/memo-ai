@@ -1,6 +1,6 @@
 "use client";
 
-import { sidebarItems } from "@/contants/sidebar-items";
+import { sidebarItems } from "@/constants/sidebar-items";
 import { NavbarItem } from "./navbar-item";
 
 export function Navbar() {

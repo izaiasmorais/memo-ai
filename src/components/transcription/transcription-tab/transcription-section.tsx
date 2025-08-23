@@ -19,7 +19,8 @@ export function TranscriptSection() {
 	if (isError) {
 		return (
 			<div className="space-y-4">
-				<h2 className="text-lg font-semibold">Transcrição</h2>
+				<h2 className="text-lg font-semibold">Transcrição:</h2>
+
 				<div className="p-4 bg-red-50 border border-red-200 rounded-lg">
 					<p className="text-red-800 text-sm">
 						Erro ao carregar transcrição:{" "}

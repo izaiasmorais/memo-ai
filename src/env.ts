@@ -1,8 +1,12 @@
 import { z } from "zod";
 
+import dotenv from "dotenv";
+
+dotenv.config({ path: ".env.local" });
+dotenv.config({ path: ".env" });
+
 const envSchema = z.object({
-	NEXT_PUBLIC_OPENAI_API_KEY: z.string(),
-	NEXT_PUBLIC_API_URL: z.string(),
+	GEMINI_API_KEY: z.string(),
 });
 
 export const env = envSchema.parse(process.env);

@@ -9,7 +9,7 @@ import {
 	BreadcrumbPage,
 	BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { sidebarItems } from "@/contants/sidebar-items";
+import { sidebarItems } from "@/constants/sidebar-items";
 
 export function Header() {
 	const pathname = usePathname();

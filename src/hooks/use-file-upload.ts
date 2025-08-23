@@ -345,13 +345,11 @@ export const useFileUpload = (
 			e.stopPropagation();
 			setState((prev) => ({ ...prev, isDragging: false }));
 
-			// Don't process files if the input is disabled
 			if (inputRef.current?.disabled) {
 				return;
 			}
 
 			if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-				// In single file mode, only use the first file
 				if (!multiple) {
 					const file = e.dataTransfer.files[0];
 					addFiles([file]);

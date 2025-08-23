@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import path from "path";
 import { transcribeMediaFile } from "@/services/transcribe-media-file";
+import { env } from "@/env";
 
 export async function POST(request: NextRequest) {
 	try {
@@ -19,7 +20,7 @@ export async function POST(request: NextRequest) {
 
 		console.log("Tentando transcrever arquivo:", absolutePath);
 
-		if (!process.env.GEMINI_API_KEY) {
+		if (!env.GEMINI_API_KEY) {
 			console.error("GEMINI_API_KEY não encontrada");
 			return NextResponse.json(
 				{ error: "Chave da API não configurada" },

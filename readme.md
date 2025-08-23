@@ -61,12 +61,12 @@ memo-ai/
 
 ## Funcionalidades
 
-- [ ] Upload de arquivos de áudio e vídeo em múltiplos formatos
-- [x] Transcrição inteligente com identificação automática de falantes e timestamps
-- [ ] Geração automática de resumos detalhados das transcrições
-- [ ] Análise completa do conteúdo transcrito com insights e métricas
-- [ ] Criação de atas de reunião profissionais a partir das transcrições
-- [ ] Chatbot interativo para consultas sobre o conteúdo das transcrições
+- [x] Transcrição inteligente com identificação automática de falantes e timestamps.
+- [x] Geração automática de resumos detalhados das transcrições.
+- [x] Criação de atas de reunião profissionais a partir das transcrições.
+- [ ] Análise completa do conteúdo transcrito com insights e métricas.
+- [ ] Upload de arquivos de áudio e vídeo em múltiplos formatos.
+- [ ] Chatbot interativo para consultas sobre o conteúdo das transcrições.
 
 ## Instalação
 

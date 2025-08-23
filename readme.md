@@ -1,6 +1,6 @@
 # Memo AI
 
-![image](https://github.com/user-attachments/assets/00ec3fdd-628f-4ba8-838e-4f10911f270f)
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/05d187e2-2a5e-4dcf-935c-6a82ee9d8c1e" />
 
 ## Introdução
 
